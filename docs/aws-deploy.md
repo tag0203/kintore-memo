@@ -237,6 +237,10 @@ sam delete --stack-name kintore-memo-dev
 
 S3 にオブジェクトが残っているとバケット削除に失敗することがあります。先に空にしてください。
 
+Cognito の `UserPool` は `DeletionPolicy: Retain` なので、スタックを消してもプールとユーザーは残ります。アプリクライアントと DynamoDB のテーブルは消えます。スタックを作り直しても残ったプールは引き継がれず、別の ID の空のプールができます。元のプールを使い続けるには、CloudFormation のリソースインポートが要ります。
+
+プールも消すときは、スタックを消したあとに Cognito コンソールで削除します。削除保護（`DeletionProtection: ACTIVE`）が付いているので、確認画面で保護の無効化にも同意します。プールを消すと、それを使うすべてのアプリのアカウントが失われ、元に戻せません。
+
 ## GitHub Actions
 
 CI は pull request と `main` で毎回、テスト、型チェック、ビルド、`check:secrets`、`govulncheck`（到達する既知の脆弱性で失敗）、`npm audit --omit=dev`（警告のみ）、`sam validate --lint`、`sam build` を実行します。AWS アカウントは要りません。

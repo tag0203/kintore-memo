@@ -73,8 +73,11 @@ Resources:
   # ---------------------------------------------------------------------------
   UserPool:
     Type: AWS::Cognito::UserPool
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       UserPoolName: !Sub ${ProjectName}-${Environment}
+      DeletionProtection: ACTIVE
       UsernameAttributes: [email]
       AutoVerifiedAttributes: [email]
       # Personal app: block public SignUp; create the sole user with AdminCreateUser (#9).
