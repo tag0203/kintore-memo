@@ -340,4 +340,6 @@ aws cloudformation wait stack-delete-complete \
   --region ap-northeast-1
 ```
 
-`wait` が終わってから、Actions の **Deploy** を `main` で `dev` として再実行します。
+上の run は、`UserPool` に `DeletionPolicy: Retain` を付ける前のものです。今のテンプレートでは、初回作成が失敗してもユーザープールは消えずに残り、作り直すたびに新しいプールができます。`wait` のあと、失敗した作成で残った空のプールを Cognito コンソールで削除します。同じ名前のプールが複数あり得るので、作成日時とユーザー数を見て、使用中のプールでないことを確かめてください。
+
+そのあと、Actions の **Deploy** を `main` で `dev` として再実行します。
