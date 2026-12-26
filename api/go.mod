@@ -10,7 +10,7 @@ require (
 	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.76.1
 	github.com/aws/aws-sdk-go-v2/service/lambda v1.121.1
 	github.com/aws/aws-sdk-go-v2/service/ssm v1.86.1
-	github.com/aws/smithy-go v1.31.0
+	github.com/aws/smithy-go v1.32.0
 )
 
 require (
